@@ -129,7 +129,7 @@ function buildSmartFallbackSummary(symbol, currentState, price, ema50, ema200) {
     }
 }
 
-// 🧠 ฟังก์ชันดึงข่าว + AI วิเคราะห์เหตุผล (อัปเกรดเป็น gemini-2.5-flash + ระบบสำรองอัตโนมัติ)
+// 🧠 ฟังก์ชันดึงข่าว + AI วิเคราะห์เหตุผล (อัปเกรดเป็น gemini-3.0-flash + ระบบสำรองอัตโนมัติ)
 async function getAIAnalysisAndNews(symbol, name, currentState, price, ema50, ema200) {
     let aiSummary = buildSmartFallbackSummary(symbol, currentState, price, ema50, ema200);
     let newsText = "";
@@ -155,7 +155,7 @@ async function getAIAnalysisAndNews(symbol, name, currentState, price, ema50, em
     if (GEMINI_API_KEY) {
         try {
             const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-            const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+            const model = genAI.getGenerativeModel({ model: "gemini-3.0-flash" });
 
             const prompt = `
 คุณคือนักวิเคราะห์การเงินสาย Trend Following โปรดวิเคราะห์สถานการณ์หุ้น ${symbol} (${name}) ใน${marketName}:
